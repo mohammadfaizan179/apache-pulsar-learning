@@ -1,0 +1,32 @@
+services:
+  pulsar:
+    image: apachepulsar/pulsar:4.0.6
+    command: ["bin/pulsar", "standalone"]
+    ports:
+      - "6650:6650"
+      - "8080:8080"
+    volumes:
+      - pulsar-data:/pulsar/data
+    healthcheck:
+      test: ["CMD", "bin/pulsar-admin", "brokers", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["tools"]
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      PULSAR_SERVICE_URL: pulsar://pulsar:6650
+    depends_on:
+      pulsar:
+        condition: service_healthy
+
+volumes:
+  pulsar-data:
