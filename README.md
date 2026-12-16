@@ -36,6 +36,9 @@ docker compose run --rm app python examples/hello_pulsar.py
 The example creates a topic, sends a message, consumes it, and acknowledges it.
 The Docker Compose service URL is `pulsar://pulsar:6650` inside the app container.
 
+For the roadmap exercises, start with [Module 1: Messaging foundations](examples/module_01_messaging_foundations/README.md).
+The [examples guide](examples/README.md) lists the module-organized examples.
+
 Stop the broker and remove its named data volume when you want a clean reset:
 
 ```sh
@@ -49,7 +52,7 @@ session library.
 
 ## Repository layout
 
-- `examples/` — small runnable learning exercises
+- `examples/` — module-organized runnable exercises; see [the examples guide](examples/README.md)
 - `ROADMAP.md` — staged learning path from fundamentals to advanced operations
 - `Dockerfile` and `compose.yaml` — reproducible Python and Pulsar environments
 - `requirements.txt` — pinned official Pulsar Python client dependency
