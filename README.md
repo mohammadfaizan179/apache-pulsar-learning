@@ -8,15 +8,24 @@ The Python image is based on the locally available `python:3.12.14-slim` image.
 - Docker Engine with Docker Compose
 - The local `python:3.12.14-slim` image (already available when this repository was set up)
 
-## Start the local Pulsar broker
+## Start Pulsar and Dekaf UI
 
 ```sh
-docker compose up -d pulsar
+docker compose up -d
 docker compose ps
 ```
 
-The broker exposes the Pulsar binary protocol at `localhost:6650` and its HTTP
-admin endpoint at `localhost:8080`.
+Compose starts the standalone Pulsar broker and Dekaf UI. Dekaf waits until
+Pulsar passes its health check, then connects to the broker over the internal
+Compose network. Open [http://localhost:8090](http://localhost:8090) to browse
+and manage the local Pulsar instance. The broker exposes the Pulsar binary
+protocol at `localhost:6650` and its HTTP admin endpoint at `localhost:8080`.
+
+Follow the UI and broker logs when troubleshooting:
+
+```sh
+docker compose logs -f dekaf pulsar
+```
 
 ## Run the Python example
 
@@ -33,6 +42,10 @@ Stop the broker and remove its named data volume when you want a clean reset:
 docker compose down
 docker compose down -v
 ```
+
+`docker compose down` stops both services while preserving their named data
+volumes. `docker compose down -v` also removes the Pulsar data and Dekaf browse
+session library.
 
 ## Repository layout
 

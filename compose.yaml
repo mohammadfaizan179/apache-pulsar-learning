@@ -2,6 +2,9 @@ services:
   pulsar:
     image: apachepulsar/pulsar:4.0.6
     command: ["bin/pulsar", "standalone"]
+    environment:
+      # The image defaults to a 2 GiB Java heap; keep local learning runs lighter.
+      PULSAR_MEM: "-Xms512m -Xmx512m -XX:MaxDirectMemorySize=512m"
     ports:
       - "6650:6650"
       - "8080:8080"
@@ -9,10 +12,24 @@ services:
       - pulsar-data:/pulsar/data
     healthcheck:
       test: ["CMD", "bin/pulsar-admin", "brokers", "healthcheck"]
-      interval: 10s
-      timeout: 5s
+      interval: 15s
+      timeout: 30s
       retries: 12
-      start_period: 30s
+      start_period: 90s
+
+  dekaf:
+    image: visortelle/dekaf:1.2.1
+    restart: unless-stopped
+    environment:
+      DEKAF_PULSAR_WEB_URL: http://pulsar:8080
+      DEKAF_PULSAR_BROKER_URL: pulsar://pulsar:6650
+    ports:
+      - "8090:8090"
+    volumes:
+      - dekaf-library:/dekaf/data/library
+    depends_on:
+      pulsar:
+        condition: service_healthy
 
   app:
     build:
@@ -30,3 +47,4 @@ services:
 
 volumes:
   pulsar-data:
+  dekaf-library:

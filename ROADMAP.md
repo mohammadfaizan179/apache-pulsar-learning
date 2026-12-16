@@ -8,8 +8,9 @@ write down what you observed, and change one variable at a time.
 - Learn producers, consumers, messages, topics, subscriptions, acknowledgements,
   and brokers.
 - Compare queue-based and publish/subscribe messaging.
-- Run `examples/hello_pulsar.py`; inspect the topic and broker through the admin
-  endpoint or `pulsar-admin` inside the broker container.
+- Run `examples/hello_pulsar.py`; inspect the topic and broker in Dekaf at
+  `http://localhost:8090`, through the admin endpoint, or with `pulsar-admin`
+  inside the broker container.
 - **Milestone:** explain the path a message takes from producer to consumer.
 
 ## 2. Topics and subscriptions
