@@ -2,9 +2,9 @@
 
 import json
 import os
+import time
 
 import pulsar
-
 
 TOPIC = "persistent://public/default/orders"
 SUBSCRIPTION = "inventory-service"
@@ -22,6 +22,7 @@ def main() -> None:
         while True:
             try:
                 message = consumer.receive(timeout_millis=1_000)
+                time.sleep(120)
             except pulsar.Timeout:
                 continue
 

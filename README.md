@@ -27,17 +27,11 @@ Follow the UI and broker logs when troubleshooting:
 docker compose logs -f dekaf pulsar
 ```
 
-## Run the Python example
+## Start learning
 
-```sh
-docker compose run --rm app python examples/hello_pulsar.py
-```
-
-The example creates a topic, sends a message, consumes it, and acknowledges it.
-The Docker Compose service URL is `pulsar://pulsar:6650` inside the app container.
-
-For the roadmap exercises, start with [Module 1: Messaging foundations](examples/module_01_messaging_foundations/README.md).
-The [examples guide](examples/README.md) lists the module-organized examples.
+Start with [Module 1: Messaging foundations](module_01_messaging_foundations/README.md).
+Its examples include run instructions for the Python producer and consumer
+containers, and use `pulsar://pulsar:6650` to connect to the broker.
 
 Stop the broker and remove its named data volume when you want a clean reset:
 
@@ -52,7 +46,7 @@ session library.
 
 ## Repository layout
 
-- `examples/` — module-organized runnable exercises; see [the examples guide](examples/README.md)
+- `module_*/` — roadmap modules, each containing independent runnable examples
 - `ROADMAP.md` — staged learning path from fundamentals to advanced operations
 - `Dockerfile` and `compose.yaml` — reproducible Python and Pulsar environments
 - `requirements.txt` — pinned official Pulsar Python client dependency
@@ -60,6 +54,6 @@ session library.
 ## Suggested workflow
 
 1. Follow the stages in [ROADMAP.md](ROADMAP.md).
-2. Keep each experiment in its own file under `examples/`.
+2. Keep each experiment in its own folder under the relevant `module_*/` directory.
 3. Record observations, trade-offs, and commands in the relevant roadmap stage.
 4. Add automated tests as examples grow beyond short demonstrations.

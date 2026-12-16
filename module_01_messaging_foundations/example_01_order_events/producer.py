@@ -6,7 +6,6 @@ from datetime import UTC, datetime
 
 import pulsar
 
-
 TOPIC = "persistent://public/default/orders"
 ORDERS = [
     {"order_id": "order-1001", "item": "coffee", "quantity": 2},

@@ -1,4 +1,4 @@
-# Module 1: Messaging foundations
+# Example 1: Order events
 
 ## Scenario
 
@@ -17,16 +17,16 @@ docker compose up -d
 In a second terminal, start the consumer and leave it running:
 
 ```sh
-docker compose run --rm app python examples/module_01_messaging_foundations/consumer.py
+docker compose run --rm app python module_01_messaging_foundations/example_01_order_events/consumer.py
 ```
 
 In a third terminal, publish the sample orders:
 
 ```sh
-docker compose run --rm app python examples/module_01_messaging_foundations/producer.py
+docker compose run --rm app python module_01_messaging_foundations/example_01_order_events/producer.py
 ```
 
-Watch the consumer print the orders as they arrive. Open [Dekaf](http://localhost:8090)
+Watch the consumer print orders as they arrive. Open [Dekaf](http://localhost:8090)
 and inspect the `public/default` tenant/namespace and the `orders` topic.
 Stop the consumer with Ctrl+C. The broker and UI can stay running for the next
 exercise.
@@ -44,23 +44,5 @@ exercise.
   as handled for this subscription.
 
 Try publishing again while the consumer is running. Then stop the consumer,
-publish another batch, and restart the consumer to observe how its durable
-subscription behaves. Use Dekaf to compare the topic and subscription state.
-
-## Folder convention for future modules
-
-Keep each module's related runnable code and its own instructions together:
-
-```text
-examples/
-  module_01_messaging_foundations/
-    README.md
-    producer.py
-    consumer.py
-  module_02_topics_and_subscriptions/
-    README.md
-    ...
-```
-
-Each exercise should focus on a small learning goal; the capstone can combine
-the concepts later.
+publish another batch, and restart the consumer to observe its durable
+subscription. Use Dekaf to compare the topic and subscription state.

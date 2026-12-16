@@ -9,10 +9,11 @@ write down what you observed, and change one variable at a time.
   and brokers.
 - Compare queue-based and publish/subscribe messaging.
 - Run the separate producer and consumer in
-  `examples/module_01_messaging_foundations/README.md`; inspect the topic and
-  broker in Dekaf at `http://localhost:8090`, through the admin endpoint, or
-  with `pulsar-admin` inside the broker container. `examples/hello_pulsar.py`
-  remains a minimal send/receive smoke test.
+  `module_01_messaging_foundations/example_01_order_events/README.md`; compare
+  queue-like work sharing with publish/subscribe in
+  `module_01_messaging_foundations/example_02_queue_vs_pubsub/README.md`.
+  Inspect the topic and broker in Dekaf at `http://localhost:8090`, through the
+  admin endpoint, or with `pulsar-admin` inside the broker container.
 - **Milestone:** explain the path a message takes from producer to consumer.
 
 ## 2. Topics and subscriptions
