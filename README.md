@@ -33,6 +33,9 @@ Start with [Module 1: Messaging foundations](module_01_messaging_foundations/REA
 Its examples include run instructions for the Python producer and consumer
 containers, and use `pulsar://pulsar:6650` to connect to the broker.
 
+Continue with [Module 2: Topics and subscriptions](module_02_topics_and_subscriptions/README.md)
+for persistent/non-persistent topics, topic naming, and namespaces.
+
 Stop the broker and remove its named data volume when you want a clean reset:
 
 ```sh

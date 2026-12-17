@@ -19,6 +19,8 @@ write down what you observed, and change one variable at a time.
 ## 2. Topics and subscriptions
 
 - Explore persistent and non-persistent topics, topic naming, and namespaces.
+  Start with the real-life checkout example in
+  `module_02_topics_and_subscriptions/example_01_topic_types_namespaces/README.md`.
 - Compare `Exclusive`, `Shared`, `Failover`, and `Key_Shared` subscriptions.
 - Try multiple consumers, subscription names, and subscription initial positions.
 - **Milestone:** choose a subscription type for a simple workload and explain why.
