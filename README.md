@@ -42,6 +42,9 @@ for topic types, naming, and namespaces.
 Learn [Module 4: Topics & Partitions](module_04_topics_and_partitions/README.md)
 for partitioned topics and routing examples.
 
+Continue with [Module 5: Subscriptions](module_05_subscriptions/README.md)
+for Exclusive, Shared, Failover, Key_Shared, cursor position, and redelivery examples.
+
 The full 28-module learning path is in [ROADMAP.md](ROADMAP.md).
 
 Stop the broker and remove its named data volume when you want a clean reset:

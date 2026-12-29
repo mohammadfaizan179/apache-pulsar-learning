@@ -17,7 +17,7 @@ def main() -> None:
                 message = consumer.receive(timeout_millis=1000)
             except pulsar.Timeout:
                 continue
-            print(f"{message.topic_name()}: {message.data().decode('utf-8')}")
+            print(f"{message.topic_name}: {message.data().decode('utf-8')}")
             consumer.acknowledge(message)
     except KeyboardInterrupt:
         print("Stopping observer")

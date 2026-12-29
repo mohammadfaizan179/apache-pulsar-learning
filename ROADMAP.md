@@ -90,6 +90,8 @@ record observations, and change one variable at a time.
 9. Subscription Modes
 10. Subscription Redelivery
 
+**Theory and coding examples:** `module_05_subscriptions/`
+
 ## 6. Message Processing
 
 1. Acknowledgment
