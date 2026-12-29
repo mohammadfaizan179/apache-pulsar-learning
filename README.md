@@ -33,8 +33,16 @@ Start with [Module 1: Messaging foundations](module_01_messaging_foundations/REA
 Its examples include run instructions for the Python producer and consumer
 containers, and use `pulsar://pulsar:6650` to connect to the broker.
 
-Continue with [Module 2: Topics and subscriptions](module_02_topics_and_subscriptions/README.md)
-for persistent/non-persistent topics, topic naming, and namespaces.
+Continue with [Module 2: Apache Pulsar Basics](module_02_apache_pulsar_basics/README.md)
+for architecture, standalone mode, CLI, and local setup concepts.
+
+Continue with [Module 3: Core Pulsar Concepts](module_03_core_pulsar_concepts/README.md)
+for topic types, naming, and namespaces.
+
+Learn [Module 4: Topics & Partitions](module_04_topics_and_partitions/README.md)
+for partitioned topics and routing examples.
+
+The full 28-module learning path is in [ROADMAP.md](ROADMAP.md).
 
 Stop the broker and remove its named data volume when you want a clean reset:
 

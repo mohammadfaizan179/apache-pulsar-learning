@@ -39,13 +39,13 @@ docker compose up -d
 Start the durable order-audit consumer:
 
 ```sh
-docker compose run --rm app python module_02_topics_and_subscriptions/example_01_topic_types_namespaces/consumer.py
+docker compose run --rm app python module_03_core_pulsar_concepts/examples/example_01_topic_types_namespaces/consumer.py
 ```
 
 Publish both types of events from another terminal:
 
 ```sh
-docker compose run --rm app python module_02_topics_and_subscriptions/example_01_topic_types_namespaces/publish.py
+docker compose run --rm app python module_03_core_pulsar_concepts/examples/example_01_topic_types_namespaces/publish.py
 ```
 
 The audit consumer receives every `order.placed` event. Stop it with Ctrl+C,
@@ -58,13 +58,13 @@ behavior used for orders that must not be lost.
 Start the live dashboard consumer:
 
 ```sh
-docker compose run --rm -e TOPIC_KIND=live app python module_02_topics_and_subscriptions/example_01_topic_types_namespaces/consumer.py
+docker compose run --rm -e TOPIC_KIND=live app python module_03_core_pulsar_concepts/examples/example_01_topic_types_namespaces/consumer.py
 ```
 
 Keep it running and publish again:
 
 ```sh
-docker compose run --rm app python module_02_topics_and_subscriptions/example_01_topic_types_namespaces/publish.py
+docker compose run --rm app python module_03_core_pulsar_concepts/examples/example_01_topic_types_namespaces/publish.py
 ```
 
 Stop the live consumer, publish another batch, then restart it. Live activity

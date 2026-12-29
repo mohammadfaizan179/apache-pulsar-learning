@@ -26,13 +26,13 @@ docker compose up -d
 In two terminals, start two workers with the same subscription name:
 
 ```sh
-docker compose run --rm app python module_01_messaging_foundations/example_02_queue_vs_pubsub/queue_worker.py
+docker compose run --rm app python module_01_messaging_foundations/examples/example_02_queue_vs_pubsub/queue_worker.py
 ```
 
 Start that same command in the second terminal, then publish jobs in another:
 
 ```sh
-docker compose run --rm app python module_01_messaging_foundations/example_02_queue_vs_pubsub/publish.py
+docker compose run --rm app python module_01_messaging_foundations/examples/example_02_queue_vs_pubsub/publish.py
 ```
 
 The workers compete on the shared subscription `module-01-work-queue`. Across
@@ -45,17 +45,17 @@ ordering across multiple consumers.
 Start two independent listeners, using different subscription names:
 
 ```sh
-docker compose run --rm -e LISTENER_NAME=inventory app python module_01_messaging_foundations/example_02_queue_vs_pubsub/pubsub_listener.py
+docker compose run --rm -e LISTENER_NAME=inventory app python module_01_messaging_foundations/examples/example_02_queue_vs_pubsub/pubsub_listener.py
 ```
 
 ```sh
-docker compose run --rm -e LISTENER_NAME=analytics app python module_01_messaging_foundations/example_02_queue_vs_pubsub/pubsub_listener.py
+docker compose run --rm -e LISTENER_NAME=analytics app python module_01_messaging_foundations/examples/example_02_queue_vs_pubsub/pubsub_listener.py
 ```
 
 Publish jobs from another terminal:
 
 ```sh
-docker compose run --rm app python module_01_messaging_foundations/example_02_queue_vs_pubsub/publish.py
+docker compose run --rm app python module_01_messaging_foundations/examples/example_02_queue_vs_pubsub/publish.py
 ```
 
 Both listeners should receive every newly published job because each uses an

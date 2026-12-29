@@ -17,13 +17,13 @@ docker compose up -d
 In a second terminal, start the consumer and leave it running:
 
 ```sh
-docker compose run --rm app python module_01_messaging_foundations/example_01_order_events/consumer.py
+docker compose run --rm app python module_01_messaging_foundations/examples/example_01_order_events/consumer.py
 ```
 
 In a third terminal, publish the sample orders:
 
 ```sh
-docker compose run --rm app python module_01_messaging_foundations/example_01_order_events/producer.py
+docker compose run --rm app python module_01_messaging_foundations/examples/example_01_order_events/producer.py
 ```
 
 Watch the consumer print orders as they arrive. Open [Dekaf](http://localhost:8090)
